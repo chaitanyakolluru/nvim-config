@@ -8,5 +8,6 @@ Plugin.keys = {
 }
 
 Plugin.config = true
+Plugin.lazy = false
 
 return Plugin
