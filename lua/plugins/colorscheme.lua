@@ -64,7 +64,7 @@ function Plugin.config()
 --     },
 -- })
 
-  vim.cmd([[colorscheme monokai]])
+  vim.cmd([[colorscheme evening]])
 end
 
 return Plugin
