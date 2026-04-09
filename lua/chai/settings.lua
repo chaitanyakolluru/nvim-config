@@ -26,3 +26,10 @@ vim.g.mapleader = " "
 
 -- setting conceallevel for obsidian
 vim.opt.conceallevel = 1
+
+--- setting to recognize .gitlab-ci.yml as being managed by gitlab-yaml-ls.
+vim.filetype.add({
+  pattern = {
+    ['%.gitlab%-ci%.ya?ml'] = 'yaml.gitlab',
+  },
+})
