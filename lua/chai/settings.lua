@@ -33,3 +33,11 @@ vim.filetype.add({
     ['%.gitlab%-ci%.ya?ml'] = 'yaml.gitlab',
   },
 })
+
+--- setting to recognize helm templates as being managed by helm-ls.
+vim.filetype.add({
+  pattern = {
+    [".*/templates/.*%.yaml"] = "helm",
+    [".*/templates/.*%.tpl"] = "helm",
+  },
+})
