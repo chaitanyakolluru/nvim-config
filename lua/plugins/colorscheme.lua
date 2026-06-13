@@ -1,8 +1,8 @@
 local Plugin = {
   -- -- "sainnhe/gruvbox-material",
   -- -- "catppuccin/nvim",
-  "tanvirtin/monokai.nvim",
-  -- "folke/tokyonight.nvim",
+  -- "tanvirtin/monokai.nvim",
+  "folke/tokyonight.nvim",
   -- lazy = false,
   -- priority = 1000,
   -- opts = {},
@@ -12,9 +12,9 @@ Plugin.lazy = false
 Plugin.priority = 1000
 
 function Plugin.config()
-   require('monokai').setup {
-     palette = require('monokai').pro, italics = false
- }
+ --   require('monokai').setup {
+ --     palette = require('monokai').pro, italics = false
+ -- }
 --   require("catppuccin").setup({
 --     -- style = "deep",
 --     flavour = "mocha", -- latte, frappe, macchiato, mocha
@@ -65,7 +65,7 @@ function Plugin.config()
 --     },
 -- })
 
-  vim.cmd([[colorscheme evening]])
+  vim.cmd([[colorscheme tokyonight-moon]])
 end
 
 return Plugin
