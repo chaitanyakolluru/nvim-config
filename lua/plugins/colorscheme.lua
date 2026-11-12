@@ -1,8 +1,9 @@
 local Plugin = {
-  -- -- "sainnhe/gruvbox-material",
+  -- "sainnhe/gruvbox-material",
+  "ellisonleao/gruvbox.nvim",
   -- -- "catppuccin/nvim",
   -- "tanvirtin/monokai.nvim",
-  "folke/tokyonight.nvim",
+  -- "folke/tokyonight.nvim",
   -- lazy = false,
   -- priority = 1000,
   -- opts = {},
@@ -10,6 +11,7 @@ local Plugin = {
 
 Plugin.lazy = false
 Plugin.priority = 1000
+Plugin.config = true
 
 function Plugin.config()
  --   require('monokai').setup {
@@ -65,7 +67,7 @@ function Plugin.config()
 --     },
 -- })
 
-  vim.cmd([[colorscheme tokyonight-moon]])
+  vim.cmd([[colorscheme gruvbox ]])
 end
 
 return Plugin
