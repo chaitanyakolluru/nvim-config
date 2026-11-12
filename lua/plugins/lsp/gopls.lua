@@ -7,7 +7,7 @@ lspconfig.gopls.setup{
         unusedparams = true,
         deprecated = false,
       },
-      buildFlags = {"-tags=e2e,integration"},
+      buildFlags = {"-tags=e2e,integration,perf,perfai"},
       staticcheck = true,
       gofumpt = true,
     },
