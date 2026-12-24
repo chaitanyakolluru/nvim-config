@@ -32,15 +32,6 @@ function Plugin.init()
     },
   })
 
-  vim.lsp.handlers['textDocument/hover'] = vim.lsp.with(
-    vim.lsp.handlers.hover,
-    { border = 'rounded' }
-  )
-
-  vim.lsp.handlers['textDocument/signatureHelp'] = vim.lsp.with(
-    vim.lsp.handlers.signature_help,
-    { border = 'rounded' }
-  )
 end
 
 function Plugin.config()
@@ -59,7 +50,8 @@ function Plugin.config()
   vim.api.nvim_create_autocmd("BufWritePre", {
     pattern = "*.go",
     callback = function()
-      local params = vim.lsp.util.make_range_params()
+      local client = vim.lsp.get_clients({ bufnr = 0, name = 'gopls' })[1]
+      local params = vim.lsp.util.make_range_params(0, client and client.offset_encoding or 'utf-16')
       params.context = { only = { "source.organizeImports" } }
       -- buf_request_sync defaults to a 1000ms timeout. Depending on your
       -- machine and codebase, you may want longer. Add an additional
@@ -95,6 +87,9 @@ function Plugin.config()
         -- load the config from lua/plugins/lsp/lua_ls.lua
         require('plugins.lsp.lua_ls')
       end,
+      ['yamlls'] = function()
+        require('plugins.lsp.yaml_ls')
+      end,
       ['gopls'] = function()
         require('plugins.lsp.gopls')
       end
@@ -112,13 +107,13 @@ function user.on_attach(event)
   -- You can search each function in the help page.
   -- For example :help vim.lsp.buf.hover()
 
-  bufmap('n', 'K', '<cmd>lua vim.lsp.buf.hover()<cr>', 'Hover documentation')
+  bufmap('n', 'K', function() vim.lsp.buf.hover({ border = 'rounded' }) end, 'Hover documentation')
   bufmap('n', 'gd', '<cmd>lua vim.lsp.buf.definition()<cr>', 'Go to definition')
   bufmap('n', 'gD', '<cmd>lua vim.lsp.buf.declaration()<cr>', 'Go to declaration')
   bufmap('n', 'gi', '<cmd>lua vim.lsp.buf.implementation()<cr>', 'Go to implementation')
   bufmap('n', 'go', '<cmd>lua vim.lsp.buf.type_definition()<cr>', 'Go to type definition')
   bufmap('n', 'gr', '<cmd>lua vim.lsp.buf.references()<cr>', 'Go to reference')
-  bufmap('n', 'gs', '<cmd>lua vim.lsp.buf.signature_help()<cr>', 'Show function signature')
+  bufmap('n', 'gs', function() vim.lsp.buf.signature_help({ border = 'rounded' }) end, 'Show function signature')
   bufmap('n', 'gR', '<cmd>lua vim.lsp.buf.rename()<cr>', 'Rename symbol')
   bufmap('n', 'vca', '<cmd>lua vim.lsp.buf.code_action()<cr>', 'Execute code action')
   bufmap('n', 'gl', '<cmd>lua vim.diagnostic.open_float()<cr>', 'Show line diagnostic')

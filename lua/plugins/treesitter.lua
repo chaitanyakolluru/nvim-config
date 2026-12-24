@@ -1,5 +1,7 @@
 local Plugin = { 'nvim-treesitter/nvim-treesitter' }
 
+Plugin.branch = 'master'
+
 Plugin.dependencies = { 'nvim-treesitter/playground' }
 
 Plugin.build = ':TSUpdate'
