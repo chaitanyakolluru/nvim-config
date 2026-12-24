@@ -1,6 +1,6 @@
 local Plugin = { 'nvim-telescope/telescope.nvim' }
 
-Plugin.version = '0.1.8'
+Plugin.version = '0.2.2'
 
 Plugin.dependencies = {
   { 'nvim-lua/plenary.nvim' },
